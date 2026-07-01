@@ -9,6 +9,9 @@ const DEFAULTS = {
     site_name: 'Mi sitio web',
     site_description: '',
     favicon_url: '',
+    logo_url: '',
+    header_phone: '',
+    header_email: '',
     primary_color: '#6366f1',
     secondary_color: '#8b5cf6',
     accent_color: '#06b6d4',
@@ -20,6 +23,8 @@ const DEFAULTS = {
     font_family_body: 'Inter',
     font_size_base: '16px',
     border_radius: '0.5rem',
+    footer_address: '',
+    footer_map_embed: '',
     footer_copyright: '',
 }
 

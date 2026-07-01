@@ -3,6 +3,7 @@ import { AlertTriangle, Palette, RotateCcw, Save } from 'lucide-react'
 import AdminPageHeader from '@/components/Admin/Layout/AdminPageHeader'
 import ColorsSection from '@/components/Admin/Styles/ColorsSection'
 import FooterSection from '@/components/Admin/Styles/FooterSection'
+import HeaderSection from '@/components/Admin/Styles/HeaderSection'
 import SiteInfoSection from '@/components/Admin/Styles/SiteInfoSection'
 import TypographySection from '@/components/Admin/Styles/TypographySection'
 import { Button } from '@/components/UI/coss/button'
@@ -39,6 +40,7 @@ const StylesManager = ({ form }) => {
                     </AdminPageHeader>
 
                     <SiteInfoSection register={register} control={control} watch={watch} />
+                    <HeaderSection register={register} control={control} watch={watch} />
                     <ColorsSection control={control} applyPreset={applyPreset} preview={preview} />
                     <TypographySection register={register} preview={preview} />
                     <FooterSection register={register} watch={watch} />

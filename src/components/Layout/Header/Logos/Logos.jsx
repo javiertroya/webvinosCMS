@@ -1,30 +1,18 @@
-import LOGOS from '../../../../mocks/logos'
-import LogoContainer from './LogoContainer';
+import SiteBrand from '../SiteBrand'
 
-const Logos = () => {
-
-    // .............................
-    const alignments = ['justify-start', 'justify-center', 'justify-end']
-
-    const renderLogoContainer = (value, index) => {
-        return <LogoContainer
-            key={value.id}
-            logos={value.logos}
-            className={alignments[index] ?? 'justify-start'}
-        />
-    }
-
-    // .............................
+const Logos = ({ settings }) => {
     return (
         <div className="bg-linear-to-r from-brand-light to-white py-3">
             <div className="
-                grid grid-cols-3 items-center
+                flex items-center justify-start
                 px-page min-h-14 lg:min-h-18
                 text-black
             ">
-                {
-                    LOGOS.map(renderLogoContainer)
-                }
+                <SiteBrand
+                    settings={settings}
+                    imageClassName="h-10 lg:h-14"
+                    textClassName="text-xl font-extrabold tracking-tight text-brand-primary lg:text-2xl"
+                />
             </div>
         </div>
     );

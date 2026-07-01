@@ -9,10 +9,12 @@ router = APIRouter()
 
 _SETTINGS_DIFF_FIELDS = {
     "site_name", "site_description", "favicon_url",
+    "logo_url", "header_phone", "header_email",
     "primary_color", "secondary_color", "accent_color", "background_color",
     "text_color", "heading_color", "link_color",
     "font_family_heading", "font_family_body", "font_size_base",
-    "border_radius", "footer_text", "footer_copyright",
+    "border_radius", "footer_text", "footer_address", "footer_map_embed",
+    "footer_copyright",
 }
 
 

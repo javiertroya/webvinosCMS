@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import { Menu, X } from "lucide-react"
 import MenuItem from "./MenuItem"
+import SiteBrand from "../SiteBrand"
 
 const Navigator = (props) => {
 
@@ -63,19 +64,23 @@ const Navigator = (props) => {
             bg-brand-primary
             text-white lg:text-lg
         ">
-            <Link
-                to="/"
+            <div
                 className={`
-                    absolute left-0 top-1/2 hidden -translate-y-1/2 pl-4
-                    text-base font-extrabold tracking-tight text-white lg:block
+                    absolute left-0 top-1/2 hidden -translate-y-1/2 pl-4 lg:block
                     transition-opacity duration-200 ${props.showLogo ? 'opacity-100' : 'opacity-0 pointer-events-none'}
             `}>
-                Wine CMS
-            </Link>
+                <SiteBrand
+                    settings={props.settings}
+                    imageClassName="h-8"
+                    textClassName="text-base font-extrabold tracking-tight text-white"
+                />
+            </div>
             <div className="flex h-full items-center justify-between px-page lg:hidden">
-                <Link to="/" className="text-base font-extrabold tracking-tight text-white">
-                    Wine CMS
-                </Link>
+                <SiteBrand
+                    settings={props.settings}
+                    imageClassName="h-8"
+                    textClassName="text-base font-extrabold tracking-tight text-white"
+                />
                 <button
                     type="button"
                     aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}

@@ -136,6 +136,9 @@ CREATE TABLE IF NOT EXISTS site_settings (
     site_name VARCHAR(255) NOT NULL DEFAULT 'Wine CMS',
     site_description TEXT NOT NULL DEFAULT 'Catalogo web para una empresa de venta de vinos.',
     favicon_url TEXT,
+    logo_url TEXT,
+    header_phone VARCHAR(80),
+    header_email VARCHAR(255),
     primary_color VARCHAR(50) NOT NULL DEFAULT '#641b32',
     secondary_color VARCHAR(50) NOT NULL DEFAULT '#2b0d18',
     accent_color VARCHAR(50) NOT NULL DEFAULT '#c89b3c',
@@ -148,17 +151,26 @@ CREATE TABLE IF NOT EXISTS site_settings (
     font_size_base VARCHAR(20) NOT NULL DEFAULT '16px',
     border_radius VARCHAR(20) NOT NULL DEFAULT '8px',
     footer_text TEXT,
+    footer_address TEXT,
+    footer_map_embed TEXT,
     footer_copyright TEXT,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     CONSTRAINT site_settings_singleton CHECK (id = 1)
 );
 
-INSERT INTO site_settings (id, site_name, site_description, footer_text, footer_copyright)
+INSERT INTO site_settings (
+    id, site_name, site_description, header_phone, header_email,
+    footer_text, footer_address, footer_map_embed, footer_copyright
+)
 VALUES (
     1,
     'Wine CMS',
     'Catalogo web para una empresa de venta de vinos.',
+    '+34 000 000 000',
+    'info@example.com',
     'Catalogo de vinos, bodegas y noticias.',
+    'Calle Sor Francisca Armendariz, 6.\n30203 Cartagena, Murcia',
+    'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d499.54512444733064!2d-0.9795139082307653!3d37.60520696626643!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzfCsDM2JzE4LjciTiAwwrA1OCc0NS4yIlc!5e1!3m2!1ses!2ses!4v1777738863105!5m2!1ses!2ses',
     'Todos los derechos reservados.'
 )
 ON CONFLICT (id) DO NOTHING;

@@ -17,3 +17,11 @@ def run_migrations():
                 ADD COLUMN IF NOT EXISTS category_id INTEGER
                     REFERENCES media_categories(id) ON DELETE SET NULL
         """))
+        conn.execute(text("""
+            ALTER TABLE site_settings
+                ADD COLUMN IF NOT EXISTS logo_url TEXT,
+                ADD COLUMN IF NOT EXISTS header_phone VARCHAR(80),
+                ADD COLUMN IF NOT EXISTS header_email VARCHAR(255),
+                ADD COLUMN IF NOT EXISTS footer_address TEXT,
+                ADD COLUMN IF NOT EXISTS footer_map_embed TEXT
+        """))

@@ -18,12 +18,15 @@ UPLOAD_TARGETS = {
     "media": "Media",
     "noticias": "Noticias",
     "vinos": "Vinos",
+    "logo": "Brand",
+    "favicon": "Brand",
 }
-ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".mp4", ".webm"}
+ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".svg", ".mp4", ".webm"}
 ALLOWED_CONTENT_TYPES = {
     "image/jpeg",
     "image/png",
     "image/webp",
+    "image/svg+xml",
     "video/mp4",
     "video/webm",
 }
@@ -33,6 +36,7 @@ EXTENSION_MIME = {
     ".jpeg": "image/jpeg",
     ".png": "image/png",
     ".webp": "image/webp",
+    ".svg": "image/svg+xml",
     ".mp4": "video/mp4",
     ".webm": "video/webm",
 }
