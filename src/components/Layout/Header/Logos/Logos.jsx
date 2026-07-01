@@ -2,7 +2,7 @@ import SiteBrand from '../SiteBrand'
 
 const Logos = ({ settings }) => {
     return (
-        <div className="bg-linear-to-r from-brand-light to-white py-3">
+        <div className="bg-white py-3">
             <div className="
                 flex items-center justify-start
                 px-page min-h-14 lg:min-h-18
