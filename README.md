@@ -54,6 +54,22 @@ uvicorn app.main:app --reload --port 8000
 
 Registra un usuario desde la web o crea uno manualmente en la tabla `users` con `role_id` del rol `admin`, `is_active = true` e `is_approved = true`.
 
+## Configurar correo para formularios
+
+El formulario de catas envia las solicitudes a `vinosydelicatessencartagena@gmail.com`. Para enviarlas desde una cuenta de Gmail, configura en `server/.env`:
+
+```bash
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USERNAME=tu-cuenta-gmail@gmail.com
+SMTP_PASSWORD=tu-password-de-aplicacion-de-gmail
+SMTP_USE_TLS=true
+MAIL_FROM=tu-cuenta-gmail@gmail.com
+TASTING_REQUEST_EMAIL=vinosydelicatessencartagena@gmail.com
+```
+
+En Gmail debes usar una contraseña de aplicacion, no la contraseña normal de la cuenta.
+
 ## Catalogo de vinos
 
 La coleccion `vinos` ya viene con estos campos:

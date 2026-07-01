@@ -275,6 +275,8 @@ export const COMPONENT_SCHEMAS = {
                         { value: 'package',    label: 'Paquete' },
                         { value: 'monitor',    label: 'Monitor' },
                         { value: 'boxes',      label: 'Cajas' },
+                        { value: 'wine',       label: 'Copa de vino' },
+                        { value: 'cheers',     label: 'Brindis' },
                     ],
                 },
                 {
@@ -332,6 +334,7 @@ export const COMPONENT_SCHEMAS = {
             name: 'form', label: 'Formulario', type: 'select',
             options: [
                 { value: 'contacto', label: 'Contacto' },
+                { value: 'catas', label: 'Formulario de catas' },
             ],
         },
     ],

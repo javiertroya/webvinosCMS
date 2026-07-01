@@ -15,6 +15,7 @@ from app.routes.upload_routes import router as upload_router
 from app.routes.media_routes import router as media_router
 from app.routes.public_collection_routes import router as public_collection_router
 from app.routes.site_settings_routes import router as site_settings_router
+from app.routes.tasting_request_routes import router as tasting_request_router
 from app.utils.file_utils import UPLOADS_ROOT
 
 # ............................
@@ -47,6 +48,7 @@ app.include_router(upload_router)
 app.include_router(media_router)
 app.include_router(public_collection_router)
 app.include_router(site_settings_router)
+app.include_router(tasting_request_router)
 
 add_pagination(app)
 

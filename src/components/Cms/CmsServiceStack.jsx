@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { FaArrowRight } from 'react-icons/fa'
+import { FaChampagneGlasses, FaWineGlass } from 'react-icons/fa6'
 import {
     BookOpen, Boxes, Calendar, Cpu, FlaskConical, GraduationCap,
     Hammer, Laptop, Layers, Microscope, Monitor, Package,
@@ -28,6 +29,8 @@ const ICON_MAP = {
     package:    Package,
     monitor:    Monitor,
     boxes:      Boxes,
+    wine:       FaWineGlass,
+    cheers:     FaChampagneGlasses,
 }
 
 const GRADIENT_MAP = {

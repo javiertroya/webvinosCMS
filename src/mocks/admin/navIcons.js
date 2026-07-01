@@ -1,5 +1,5 @@
 import { FaBook, FaCalendarAlt, FaCertificate, FaDoorOpen, FaHome, FaStar, FaTools, FaUserGraduate, FaWrench } from 'react-icons/fa'
-import { FaCircleQuestion, FaComputer, FaUsers } from 'react-icons/fa6'
+import { FaChampagneGlasses, FaCircleQuestion, FaComputer, FaUsers, FaWineGlass } from 'react-icons/fa6'
 import { RiGraduationCapFill } from 'react-icons/ri'
 import { IoNewspaperSharp } from 'react-icons/io5'
 
@@ -20,6 +20,8 @@ export const NAV_ICON_MAP = {
     certificate: FaCertificate,
     star: FaStar,
     book: FaBook,
+    wine: FaWineGlass,
+    cheers: FaChampagneGlasses,
 }
 
 // ............................................................................
@@ -40,6 +42,8 @@ export const NAV_ICON_OPTIONS = [
     { value: 'certificate', label: 'Certificado' },
     { value: 'star', label: 'Destacado' },
     { value: 'book', label: 'Documentación' },
+    { value: 'wine', label: 'Copa de vino' },
+    { value: 'cheers', label: 'Brindis' },
 ]
 
 export default NAV_ICON_MAP

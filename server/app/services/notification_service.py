@@ -17,6 +17,7 @@ class NotificationService:
     SMTP_TIMEOUT = int(os.getenv("SMTP_TIMEOUT", "10"))
     MAIL_FROM = os.getenv("MAIL_FROM", "no-reply@example.com")
     MAIL_TO = os.getenv("ADMIN_NOTIFICATION_EMAIL", "admin@example.com")
+    TASTING_REQUEST_EMAIL = os.getenv("TASTING_REQUEST_EMAIL", "vinosydelicatessencartagena@gmail.com")
 
     @staticmethod
     def _stringify(value):
@@ -34,11 +35,13 @@ class NotificationService:
         )
 
     @staticmethod
-    def send_email(subject: str, body: str):
+    def send_email(subject: str, body: str, to_email: str | None = None, reply_to: str | None = None):
         message = EmailMessage()
         message["From"] = NotificationService.MAIL_FROM
-        message["To"] = NotificationService.MAIL_TO
+        message["To"] = to_email or NotificationService.MAIL_TO
         message["Subject"] = subject
+        if reply_to:
+            message["Reply-To"] = reply_to
         message.set_content(body)
 
         with smtplib.SMTP(
@@ -58,6 +61,28 @@ class NotificationService:
             NotificationService.send_email(subject, body)
         except Exception:
             logger.exception("No se pudo enviar la notificación por correo: %s", subject)
+
+    @staticmethod
+    def notify_tasting_request(request):
+        fields = [
+            ("Nombre", request.name),
+            ("Email", request.email),
+            ("Telefono", request.phone),
+            ("Numero de personas", request.people_count),
+            ("Mas informacion", request.message),
+        ]
+
+        body = (
+            "Nueva solicitud de cata recibida desde la web.\n\n"
+            f"{NotificationService._format_fields(fields)}"
+        )
+
+        NotificationService.send_email(
+            f"[Wine CMS] Nueva solicitud de cata: {request.name}",
+            body,
+            to_email=NotificationService.TASTING_REQUEST_EMAIL,
+            reply_to=str(request.email),
+        )
 
     @staticmethod
     def notify_pending_registration(user_type: str, user):
