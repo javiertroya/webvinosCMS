@@ -21,22 +21,6 @@ router = APIRouter()
 
 # ── Auth ────────────────────────────────────────────────────────────────────
 
-@router.post("/api/auth/register/upct")
-def register_upct_user(user: UPCTRegisterRequest):
-    try:
-        return UserService.register_upct(user)
-    except Exception:
-        raise HTTPException(status_code=400, detail="No se pudo registrar el usuario UPCT. Comprueba que el email y CIF no estén ya registrados.")
-
-
-@router.post("/api/auth/register/external")
-def register_external_user(user: ExternalRegisterRequest):
-    try:
-        return UserService.register_external(user)
-    except Exception:
-        raise HTTPException(status_code=400, detail="No se pudo registrar el usuario externo. Comprueba que el email y CIF no estén ya registrados.")
-
-
 @router.post("/api/auth/login", response_model=AuthResponse)
 def login(credentials: LoginRequest):
     result = UserService.login(str(credentials.email), credentials.password)

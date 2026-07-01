@@ -45,7 +45,7 @@ const GRADIENT_MAP = {
     slate:   'from-slate-900 to-slate-700',
 }
 
-const CmsServiceStack = ({ title, subtitle, items = [] }) => {
+const CmsServiceStack = ({ title, subtitle, items = [], showLinks = true }) => {
     if (items.length === 0) return null
 
     return (
@@ -72,7 +72,7 @@ const CmsServiceStack = ({ title, subtitle, items = [] }) => {
                                     <h3 className="text-xl font-bold text-gray-900 sm:text-2xl">{item.title}</h3>
                                     <p className="mt-3 max-w-xl text-sm leading-relaxed text-gray-500 sm:text-base">{item.description}</p>
                                 </div>
-                                {item.to && (
+                                {showLinks && item.to && (
                                     <Link
                                         to={item.to}
                                         className="flex shrink-0 items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition-all hover:border-brand-primary hover:bg-brand-primary hover:text-white sm:px-5 sm:py-3"

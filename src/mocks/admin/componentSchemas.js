@@ -247,6 +247,7 @@ export const COMPONENT_SCHEMAS = {
     service_stack: [
         { name: 'title',    label: 'Título',    type: 'text' },
         { name: 'subtitle', label: 'Subtítulo', type: 'textarea' },
+        { name: 'showLinks', label: 'Mostrar botones de enlace', type: 'checkbox' },
         {
             name: 'items', label: 'Servicios', type: 'list', itemLabel: 'Servicio',
             fields: [

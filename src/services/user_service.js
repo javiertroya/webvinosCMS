@@ -13,19 +13,7 @@ export const getCurrentUser = async () => {
 }
 
 // ..............................
-export const createExternalUser = async (data) => {
-    return await post('/auth/register/external', data)
-}
-
-// ..............................
-export const createUpctUser = async (data) => {
-    return await post('/auth/register/upct', data)
-}
-
-// ..............................
 export default {
     loginUser,
     getCurrentUser,
-    createExternalUser,
-    createUpctUser,
 }

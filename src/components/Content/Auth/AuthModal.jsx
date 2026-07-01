@@ -7,7 +7,7 @@ import { Alert, AlertDescription } from "../../UI/coss/alert"
 const AuthModal = (props) => {
 
     // .............................
-    const { type, onClose, onChangeType, authRequired } = props
+    const { type, onClose, onSuccess, onChangeType, authRequired } = props
     const { title, description, Form, footer } = AUTH[type]
 
     // .............................
@@ -39,12 +39,14 @@ const AuthModal = (props) => {
                         </Alert>
                     </div>
                 )}
-                <Form onSuccess={onClose} />
-                <AuthFooter
-                    title={footer.title}
-                    description={footer.description}
-                    onChangeType={() => onChangeType(footer.changeType)}
-                />
+                <Form onSuccess={onSuccess ?? onClose} />
+                {footer && (
+                    <AuthFooter
+                        title={footer.title}
+                        description={footer.description}
+                        onChangeType={() => onChangeType(footer.changeType)}
+                    />
+                )}
             </div>
         </div>
     )
